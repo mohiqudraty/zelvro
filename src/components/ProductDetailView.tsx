@@ -155,7 +155,9 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
                       }`}
                     >
                       <span
-                        className="h-3 w-3 rounded-full border border-black/20"
+                        className={`h-3 w-3 rounded-full border ${
+                          active ? "border-white/60" : "border-black/20"
+                        }`}
                         style={{ backgroundColor: variant.hex }}
                       />
                       {variant.name}

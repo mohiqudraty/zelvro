@@ -73,17 +73,17 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#catalog" className="hover:text-accent transition-colors">
+                <Link href="/?category=Audio#catalog" className="hover:text-accent transition-colors">
                   Studio Audio
                 </Link>
               </li>
               <li>
-                <Link href="/#catalog" className="hover:text-accent transition-colors">
+                <Link href="/?category=Keyboards#catalog" className="hover:text-accent transition-colors">
                   Mechanical Keyboards
                 </Link>
               </li>
               <li>
-                <Link href="/#catalog" className="hover:text-accent transition-colors">
+                <Link href="/?category=Desk%20Gear#catalog" className="hover:text-accent transition-colors">
                   Desk Gear
                 </Link>
               </li>

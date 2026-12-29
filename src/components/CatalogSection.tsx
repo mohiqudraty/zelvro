@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORIES, PRODUCTS, ProductCategory } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
@@ -8,11 +9,21 @@ import ProductCard from "@/components/ProductCard";
 type SortOption = "featured" | "price-asc" | "price-desc" | "rating";
 
 export default function CatalogSection() {
+  const searchParams = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState<
     ProductCategory | "All"
   >("All");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+
+  useEffect(() => {
+    const param = searchParams.get("category");
+    if (param && CATEGORIES.includes(param as ProductCategory)) {
+      setSelectedCategory(param as ProductCategory);
+    } else if (!param) {
+      setSelectedCategory("All");
+    }
+  }, [searchParams]);
 
   const filteredProducts = useMemo(() => {
     const q = search.trim().toLowerCase();

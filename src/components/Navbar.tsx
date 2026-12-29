@@ -7,9 +7,9 @@ import { useStore } from "@/context/StoreContext";
 
 const NAV_LINKS = [
   { label: "All Hardware", href: "/#catalog" },
-  { label: "Audio", href: "/#catalog?category=Audio" },
-  { label: "Keyboards", href: "/#catalog?category=Keyboards" },
-  { label: "Desk Gear", href: "/#catalog?category=Desk%20Gear" },
+  { label: "Audio", href: "/?category=Audio#catalog" },
+  { label: "Keyboards", href: "/?category=Keyboards#catalog" },
+  { label: "Desk Gear", href: "/?category=Desk%20Gear#catalog" },
   { label: "Engineering", href: "/#craft" },
 ];
 
